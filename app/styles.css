@@ -90,3 +90,22 @@ textarea {
 }
 .profile-people { list-style: none; padding: 0; margin: 0; }
 .profile-people a { display: inline-block; padding-block: .45rem; }
+
+.admin-switch { display: flex; gap: .75rem; margin-bottom: 1rem; border-bottom: 1px solid #39343c; }
+.admin-switch [aria-pressed="true"] { border-bottom: 2px solid var(--accent); }
+.admin-users { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.admin-users th, .admin-users td { padding: .65rem .25rem; text-align: left; border-bottom: 1px solid #39343c; }
+.admin-users th:first-child { width: 42%; }
+.admin-users tbody th { font-weight: 500; }
+.admin-users select {
+  width: 100%;
+  border: 1px solid #716773;
+  border-radius: .35rem;
+  padding: .55rem .2rem;
+  background: #141419;
+  color: inherit;
+  font: inherit;
+}
+.admin-confirmation { padding: .75rem; background: #342533; border-radius: .5rem; }
+.admin-confirmation p { margin: 0 0 .5rem; }
+.danger { padding-inline: .8rem; color: #211217; background: #ffb2bc; border: 0; border-radius: .5rem; font-weight: 700; }

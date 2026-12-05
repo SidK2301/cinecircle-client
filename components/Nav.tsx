@@ -29,6 +29,7 @@ export function Nav() {
         {!loading && (user ? (
           <>
             <Link className="account" href="/profile">Profile ({user.username})</Link>
+            {user.role === "ADMIN" && <Link href="/admin">Moderation</Link>}
             <button className="text-button" type="button" onClick={handleSignout}>Sign out</button>
           </>
         ) : (
