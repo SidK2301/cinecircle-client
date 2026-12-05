@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { ApiError, getSession, type SessionUser } from "../services/users";
+import { ApiError } from "../services/api";
+import { getSession, type SessionUser } from "../services/users";
 
 type CurrentUser = {
   user: SessionUser | null;
