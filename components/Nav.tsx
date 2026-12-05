@@ -28,7 +28,7 @@ export function Nav() {
         <Link className="brand" href="/">CineCircle</Link>
         {!loading && (user ? (
           <>
-            <span className="account">{user.username}</span>
+            <Link className="account" href="/profile">Profile ({user.username})</Link>
             <button className="text-button" type="button" onClick={handleSignout}>Sign out</button>
           </>
         ) : (
