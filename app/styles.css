@@ -80,3 +80,13 @@ textarea {
 }
 .profile-panel form { margin-bottom: 0; }
 .profile-panel button.primary { padding-inline: 1rem; justify-self: start; }
+
+.profile-follow { display: grid; gap: 1rem; }
+.profile-action {
+  justify-self: start;
+  padding: .7rem 1rem;
+  text-decoration: none;
+  font-size: .95rem;
+}
+.profile-people { list-style: none; padding: 0; margin: 0; }
+.profile-people a { display: inline-block; padding-block: .45rem; }

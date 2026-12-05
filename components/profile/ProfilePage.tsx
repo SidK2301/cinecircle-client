@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ApiError, getProfile, type PublicProfile } from "../../services/users";
+import { ApiError } from "../../services/api";
+import { getProfile, type PublicProfile } from "../../services/users";
 import { formatDate } from "../../utils/format";
 import { useCurrentUser } from "../CurrentUser";
 import { UserLists } from "../UserLists";
 import { UserReviews } from "../UserReviews";
 import { UserWatchlist } from "../UserWatchlist";
+import { ProfileFollows } from "./ProfileFollows";
 import { ProfileEditor } from "./ProfileEditor";
 
 const roleNames = { MEMBER: "Member", CURATOR: "Curator", ADMIN: "Admin" };
@@ -79,6 +81,7 @@ export function ProfilePage({ uid, editing = false }: { uid?: string; editing?: 
         )}
       </section>
       {editing && <ProfileEditor key={profile._id} profile={profile} update={(updated) => setResult({ uid: profile._id, profile: updated })} />}
+      <ProfileFollows key={profile._id} uid={profile._id} />
       <div className="profile-sections">
         <UserReviews uid={profile._id} />
         <UserWatchlist uid={profile._id} />
