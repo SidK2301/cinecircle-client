@@ -52,3 +52,31 @@ fieldset { margin: .25rem 0; border: 1px solid #716773; border-radius: .5rem; di
 fieldset label { display: flex; align-items: center; min-height: 2rem; gap: .375rem; }
 .error { color: #ffb2bc; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.profile-layout { display: grid; gap: 1rem; max-width: 60rem; margin: auto; }
+.profile-panel {
+  padding: clamp(1rem, 4vw, 1.75rem);
+  min-width: 0;
+  border: 1px solid #39343c;
+  border-radius: 1rem;
+  background: #1d1c23;
+  overflow-wrap: anywhere;
+}
+.profile-panel h2 { margin-top: 0; font-size: 1.15rem; }
+.profile-meta { color: #c9c2cb; font-size: .9rem; margin-block: .25rem .75rem; }
+.profile-copy { white-space: pre-wrap; }
+.profile-fields, .profile-sections { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.profile-fields label { display: grid; align-content: start; gap: .4rem; }
+.profile-fields .profile-field-wide { grid-column: 1 / -1; }
+textarea {
+  width: 100%;
+  resize: vertical;
+  padding: .75rem;
+  border: 1px solid #716773;
+  border-radius: .5rem;
+  background: #141419;
+  color: inherit;
+  font: inherit;
+}
+.profile-panel form { margin-bottom: 0; }
+.profile-panel button.primary { padding-inline: 1rem; justify-self: start; }

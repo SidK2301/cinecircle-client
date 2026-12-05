@@ -21,9 +21,10 @@ export class ApiError extends Error {
   }
 }
 
-async function userRequest<T>(path: string, method = "GET", body?: object): Promise<T> {
+async function userRequest<T>(path: string, method = "GET", body?: object, signal?: AbortSignal): Promise<T> {
   const response = await fetch(`/api/users/${path}`, {
     method,
+    signal,
     credentials: "include",
     cache: "no-store",
     ...(body && { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
@@ -41,6 +42,7 @@ export const signin = (username: string, password: string) =>
   userRequest<SessionUser>("signin", "POST", { username, password });
 export const signout = () => userRequest<void>("signout", "POST");
 export const getSession = () => userRequest<SessionUser>("profile", "POST");
-export const getProfile = (uid: string) => userRequest<PublicProfile>(encodeURIComponent(uid));
+export const getProfile = (uid: string, signal?: AbortSignal) =>
+  userRequest<PublicProfile>(encodeURIComponent(uid), "GET", undefined, signal);
 export const updateProfile = (uid: string, fields: Partial<PublicProfile>) =>
   userRequest<PublicProfile>(encodeURIComponent(uid), "PUT", fields);
