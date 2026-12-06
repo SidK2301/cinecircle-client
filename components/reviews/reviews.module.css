@@ -1,0 +1,44 @@
+.header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: 1rem; }
+.header h2 { margin: 0; font-size: 1.15rem; }
+.average { color: #c9c2cb; margin: 0; }
+.average strong { color: #f5f2ee; font-variant-numeric: tabular-nums; }
+
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+.review {
+  padding: 1rem;
+  border: 1px solid #39343c;
+  border-radius: .75rem;
+  background: #18171d;
+  min-width: 0;
+}
+.own { border-color: var(--accent); }
+.reviewHead { display: flex; align-items: baseline; gap: .5rem 1rem; flex-wrap: wrap; }
+.author { font-weight: 650; overflow-wrap: anywhere; }
+.date { color: #c9c2cb; font-size: .85rem; }
+.rating { margin-inline-start: auto; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.text { margin: .6rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .6rem; }
+.actions button { min-height: 2.25rem; padding-inline: 0; }
+.confirm { margin-top: .75rem; padding: .75rem; background: #342533; border-radius: .5rem; }
+.confirm p { margin: 0 0 .5rem; }
+.confirm .actions { margin-top: 0; }
+.confirm .danger, .confirm .cancel { padding-inline: .9rem; }
+.cancel { background: transparent; color: inherit; border: 1px solid #716773; border-radius: .5rem; }
+
+.form { display: grid; gap: .5rem; margin: 0 0 1.25rem; padding: 1rem; border: 1px solid #39343c; border-radius: .75rem; background: #18171d; }
+.form h3 { margin: 0 0 .25rem; font-size: 1rem; }
+.field { display: grid; gap: .35rem; }
+.form select {
+  width: min(100%, 14rem);
+  padding: .65rem .5rem;
+  border: 1px solid #716773;
+  border-radius: .5rem;
+  background: #141419;
+  color: inherit;
+  font: inherit;
+}
+.counter { justify-self: end; color: #c9c2cb; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.formActions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.formActions button { padding-inline: 1.1rem; }
+.signin { display: inline-block; margin-bottom: 1rem; padding: .7rem 1rem; text-decoration: none; }
+.muted { color: #c9c2cb; margin: 0; }
