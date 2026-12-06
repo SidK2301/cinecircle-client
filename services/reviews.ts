@@ -31,6 +31,8 @@ const id = encodeURIComponent;
 
 export const getMovieReviews = (movieId: string, signal?: AbortSignal) =>
   apiRequest<Review[]>(`movies/${id(movieId)}/reviews`, "GET", undefined, signal);
+export const getUserReviews = (uid: string, signal?: AbortSignal) =>
+  apiRequest<Review[]>(`users/${id(uid)}/reviews`, "GET", undefined, signal);
 export const createReview = (movieId: string, input: ReviewInput) =>
   apiRequest<Review>(`movies/${id(movieId)}/reviews`, "POST", input);
 export const updateReview = (rid: string, changes: Partial<ReviewInput>) =>
