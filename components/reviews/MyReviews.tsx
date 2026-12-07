@@ -19,6 +19,7 @@ export function MyReviews() {
   const [editingId, setEditingId] = useState("");
   const [confirmingId, setConfirmingId] = useState("");
   const [actionError, setActionError] = useState("");
+  const [refreshNotice, setRefreshNotice] = useState("");
   // Members and Curators write reviews; the same roles keep a watchlist.
   const uid = user && canUseWatchlist(user.role) ? user._id : null;
 
@@ -53,20 +54,27 @@ export function MyReviews() {
     );
   }
 
-  async function run(action: () => Promise<unknown>) {
+  async function run<T>(action: () => Promise<T>) {
     try {
-      await action();
+      return await action();
     } catch (error) {
       if (error instanceof ApiError && error.status === 401) await refresh().catch(() => undefined);
       throw error;
     }
   }
 
+  // Saving and refreshing are separate steps: once the save succeeds, the page shows the server's
+  // response; a failed refresh afterwards only shows a notice and never reports the save as failed.
   async function save(review: Review, input: ReviewInput) {
-    await run(() => updateReview(review._id, input));
-    const updated = await getUserReviews(uid!);
-    setReviews(updated);
+    const saved = await run(() => updateReview(review._id, input)); // errors show on the form
+    setReviews((current) => current?.map((item) => item._id === saved._id ? { ...saved, movie: saved.movie ?? item.movie } : item));
     setEditingId("");
+    try {
+      setReviews(await getUserReviews(uid!));
+      setRefreshNotice("");
+    } catch {
+      setRefreshNotice("Your change was saved, but your reviews couldn’t be refreshed. Reload the page to see the latest version.");
+    }
   }
 
   async function remove(review: Review) {
@@ -86,6 +94,8 @@ export function MyReviews() {
         <h1>My reviews{reviews ? ` (${reviews.length})` : ""}</h1>
         <p className={styles.muted}>Every review you’ve written, newest first. <Link href={`/profile/${user._id}`}>View my public profile</Link></p>
       </div>
+
+      {refreshNotice && <p className={styles.notice} role="status">{refreshNotice}</p>}
 
       {loadError ? (
         <div className="profile-panel" role="alert">
