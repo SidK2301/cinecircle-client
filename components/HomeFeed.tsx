@@ -44,7 +44,7 @@ export function HomeFeed() {
   return (
     <>
       {!userLoading && user && (
-        <section>
+        <section className="profile-panel">
           <h2>Your Recent Reviews</h2>
           {myReviews === null ? (
             <p>Loading your reviews…</p>
@@ -53,7 +53,7 @@ export function HomeFeed() {
               You haven't written any reviews yet. <Link href="/search">Find a movie to review</Link>.
             </p>
           ) : (
-            <ul>
+            <ul className="feed-list">
               {myReviews.map((review) => (
                 <li key={review._id}>
                   {review.movie && (
@@ -79,7 +79,7 @@ export function HomeFeed() {
             {feed.reviews.length === 0 ? (
               <p>No reviews yet. Be the first to write one.</p>
             ) : (
-              <ul>
+              <ul className="feed-list">
                 {feed.reviews.map((review) => (
                   <li key={review._id}>
                     {review.movie && (
@@ -103,7 +103,7 @@ export function HomeFeed() {
 
           <section>
             <h2>Newest Members</h2>
-            <ul>
+            <ul className="feed-list">
               {feed.newestMembers.map((member) => (
                 <li key={member._id}>
                   <Link href={`/profile/${member._id}`}>{member.username}</Link> ({member.role})

@@ -109,3 +109,13 @@ textarea {
 .admin-confirmation { padding: .75rem; background: #342533; border-radius: .5rem; }
 .admin-confirmation p { margin: 0 0 .5rem; }
 .danger { padding-inline: .8rem; color: #211217; background: #ffb2bc; border: 0; border-radius: .5rem; font-weight: 700; }
+
+.home-content { display: grid; gap: 1.5rem; max-width: 60rem; margin: auto; margin-top: 2rem; }
+.movie-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }
+.movie-grid li a { display: grid; gap: .4rem; justify-items: center; text-align: center; font-size: .9rem; }
+.movie-grid img { width: 100%; height: auto; border-radius: .5rem; }
+.feed-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.feed-list li { padding-bottom: 1rem; border-bottom: 1px solid #39343c; }
+.feed-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.admin-users-wrap { overflow-x: auto; }
