@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
+import { MovieLists } from "../../../components/MovieLists";
 import styles from "../../../components/movies/details.module.css";
 import { MovieReviews } from "../../../components/reviews/MovieReviews";
 import { WatchlistButton } from "../../../components/watchlist/WatchlistButton";
@@ -119,7 +120,8 @@ export default async function DetailsPage({ params, searchParams }: { params: Pa
 
       <MovieReviews movieId={movie.id} />
 
-      {/* Step 16: Itisha's <MovieLists movieId={movie.id} />. */}
+      {/* Curator lists that include this movie; renders nothing when there are none. */}
+      <div className={styles.lists}><MovieLists movieId={movie.id} /></div>
     </article>
   );
 }
