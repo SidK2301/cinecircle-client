@@ -7,35 +7,39 @@ export default async function Home() {
   const trending = await getTrending().catch(() => []);
 
   return (
-    <section className="landing">
-      <h1>CineCircle</h1>
-      <p>Discover movies, share reviews, and build a watchlist.</p>
-
-      <section>
-        <h2>Trending This Week</h2>
-        {trending.length === 0 ? (
-          <p>Trending movies are unavailable right now.</p>
-        ) : (
-          <ul>
-            {trending.slice(0, 10).map((movie) => {
-              const poster = tmdbImage(movie.posterPath, "w185");
-              return (
-                <li key={movie.id}>
-                  <Link href={`/details/${movie.id}`}>
-                    {poster && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={poster} alt={movie.title} width={92} height={138} />
-                    )}
-                    {movie.title}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        )}
+    <>
+      <section className="landing">
+        <h1>CineCircle</h1>
+        <p>Discover movies, share reviews, and build a watchlist.</p>
       </section>
 
-      <HomeFeed />
-    </section>
+      <div className="home-content">
+        <section>
+          <h2>Trending This Week</h2>
+          {trending.length === 0 ? (
+            <p>Trending movies are unavailable right now.</p>
+          ) : (
+            <ul className="movie-grid">
+              {trending.slice(0, 10).map((movie) => {
+                const poster = tmdbImage(movie.posterPath, "w185");
+                return (
+                  <li key={movie.id}>
+                    <Link href={`/details/${movie.id}`}>
+                      {poster && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={poster} alt={movie.title} />
+                      )}
+                      {movie.title}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
+
+        <HomeFeed />
+      </div>
+    </>
   );
 }

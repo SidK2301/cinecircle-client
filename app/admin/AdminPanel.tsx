@@ -68,31 +68,33 @@ export function AdminPanel({ initialUsers }: { initialUsers: AdminUser[] }) {
                 <button type="button" className="text-button" disabled={!!busy} onClick={() => setConfirmation(undefined)}>Cancel</button>
               </section>
             )}
-            <table className="admin-users">
-              <thead><tr><th scope="col">Username</th><th scope="col">Role</th><th scope="col">Action</th></tr></thead>
-              <tbody>
-                {users.map((account) => (
-                  <tr key={account._id}>
-                    <th scope="row">
-                      {account.status === "active" ? <Link href={`/profile/${account._id}`}>@{account.username}</Link> : (
-                        <span>@{account.username} <small>(Deleting)</small></span>
-                      )}
-                    </th>
-                    <td>{account.role === "ADMIN" || account.status === "deleting" ? roleNames[account.role] : (
-                      <select aria-label={`Role for ${account.username}`} value={account.role} disabled={!!busy}
-                        onChange={(event) => saveRole(account, event.target.value as "MEMBER" | "CURATOR")}>
-                        <option value="MEMBER">Member</option>
-                        <option value="CURATOR">Curator</option>
-                      </select>
-                    )}</td>
-                    <td><button type="button" className="text-button" disabled={!!busy || !user || account._id === user._id}
-                      aria-label={`Delete ${account.username}`} onClick={() => { setMessage(undefined); setConfirmation(account); }}>
-                      {account.status === "deleting" ? "Retry delete" : "Delete"}
-                    </button></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <div className="admin-users-wrap">
+              <table className="admin-users">
+                <thead><tr><th scope="col">Username</th><th scope="col">Role</th><th scope="col">Action</th></tr></thead>
+                <tbody>
+                  {users.map((account) => (
+                    <tr key={account._id}>
+                      <th scope="row">
+                        {account.status === "active" ? <Link href={`/profile/${account._id}`}>@{account.username}</Link> : (
+                          <span>@{account.username} <small>(Deleting)</small></span>
+                        )}
+                      </th>
+                      <td>{account.role === "ADMIN" || account.status === "deleting" ? roleNames[account.role] : (
+                        <select aria-label={`Role for ${account.username}`} value={account.role} disabled={!!busy}
+                          onChange={(event) => saveRole(account, event.target.value as "MEMBER" | "CURATOR")}>
+                          <option value="MEMBER">Member</option>
+                          <option value="CURATOR">Curator</option>
+                        </select>
+                      )}</td>
+                      <td><button type="button" className="text-button" disabled={!!busy || !user || account._id === user._id}
+                        aria-label={`Delete ${account.username}`} onClick={() => { setMessage(undefined); setConfirmation(account); }}>
+                        {account.status === "deleting" ? "Retry delete" : "Delete"}
+                      </button></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </section>
         ) : <AdminReviews />}
       </section>
