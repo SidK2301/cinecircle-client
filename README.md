@@ -4,7 +4,20 @@ Use Node 24. Copy `.env.example` to `.env.local`, run `npm ci`, and start with `
 
 On Vercel, set `API_ORIGIN` to the Render service origin. The Next.js rewrite makes `/api/*` same-origin from the browser. Verify `/api/health` at the Vercel URL before testing session flows.
 
-Home provides access to sign in and registration. Signed-in users can edit their profile at `/profile`, and public profiles at `/profile/[uid]` include Followers and Following. Admins can manage users at `/admin`. The Reviews tab and the profile Reviews, Watchlist, and Recommendation lists sections are integration placeholders. `CurrentUserProvider` is mounted in the root layout. Use `useCurrentUser()` from `components/CurrentUser.tsx` for the session and `services/users.ts` for account and profile API calls.
+## Features and routes
+
+- `/` — trending movies, recent reviews, newest members, the signed-in member's following feed and reviews, and curator lists.
+- `/search` — TMDB movie search with pagination and error states.
+- `/details/[tmdbId]` — movie details and cast, reviews, average rating, list links, and watchlist actions.
+- `/profile` and `/profile/[uid]` — edit your own profile or view public reviews, watchlist, lists, followers, and following.
+- `/reviews/me` and `/watchlist` — manage your reviews and saved movies.
+- `/lists/manage` and `/lists/[listId]` — curators manage recommendation lists; everyone can view published lists.
+- `/admin` — Admin user management and review moderation.
+- `/privacy` and `/team` — privacy information and the project team/repository links.
+
+`CurrentUserProvider` is mounted in the root layout. Use `useCurrentUser()` from `components/CurrentUser.tsx` for the session and `services/users.ts` for account and profile API calls. Signup supports Members and Curators; the Admin account is seeded.
+
+The browser sends Express API requests through the same-origin `/api/*` rewrite. The Next.js route handler `/api/movies/search` is an exception: it uses the server-side TMDB service to provide movie search for curator list management.
 
 ## TMDB
 
