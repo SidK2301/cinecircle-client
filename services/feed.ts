@@ -26,5 +26,11 @@ export type RecentFeed = {
   newestMembers: PublicProfile[];
 };
 
+export type FollowingFeed = {
+  reviews: FeedReview[];
+};
+
 export const getRecentFeed = (signal?: AbortSignal) =>
   apiRequest<RecentFeed>("feed/recent", "GET", undefined, signal);
+export const getFollowingFeed = (signal?: AbortSignal) =>
+  apiRequest<FollowingFeed>("feed/me", "GET", undefined, signal);
