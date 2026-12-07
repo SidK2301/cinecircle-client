@@ -53,3 +53,4 @@
 .inlineForm { margin-top: .75rem; }
 .inlineForm form { margin: 0; }
 .block { display: block; margin-top: .25rem; }
+.notice { margin: 0 0 1rem; padding: .65rem .8rem; border-left: 3px solid var(--accent); background: #26242c; border-radius: .35rem; }

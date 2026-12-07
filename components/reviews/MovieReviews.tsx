@@ -22,6 +22,7 @@ export function MovieReviews({ movieId }: { movieId: string }) {
   const [editing, setEditing] = useState(false);
   const [confirmingId, setConfirmingId] = useState("");
   const [actionError, setActionError] = useState("");
+  const [refreshNotice, setRefreshNotice] = useState("");
 
   const reload = useCallback(async () => setReviews(await getMovieReviews(movieId)), [movieId]);
 
@@ -51,27 +52,43 @@ export function MovieReviews({ movieId }: { movieId: string }) {
     }
   }
 
+  // Saving and refreshing are separate steps. Once a save succeeds, the page shows the server's
+  // response straight away; a failed refresh afterwards only shows a notice and never reports
+  // the save as failed (which could lead to a retry and a duplicate-review error).
+  async function refreshAfterSave() {
+    try {
+      setReviews(await getMovieReviews(movieId));
+      setRefreshNotice("");
+    } catch {
+      setRefreshNotice("Your change was saved, but the review list couldn’t be refreshed. Reload the page to see the latest reviews.");
+    }
+  }
+
   async function create(input: ReviewInput) {
-    await handle(() => createReview(movieId, input));
-    await reload();
+    const created = await handle(() => createReview(movieId, input)); // errors show on the form
+    setReviews((current) => [created, ...(current ?? []).filter((review) => review._id !== created._id)]);
+    await refreshAfterSave();
   }
 
   async function save(review: Review, input: ReviewInput) {
-    await handle(() => updateReview(review._id, input));
-    await reload();
+    const updated = await handle(() => updateReview(review._id, input)); // errors show on the form
+    setReviews((current) => current?.map((item) => item._id === updated._id ? updated : item));
     setEditing(false);
+    await refreshAfterSave();
   }
 
   async function remove(review: Review) {
     setActionError("");
     try {
       await handle(() => deleteReview(review._id));
-      setConfirmingId("");
-      setEditing(false);
-      await reload();
     } catch (error) {
       setActionError(error instanceof Error ? error.message : "Could not delete the review.");
+      return;
     }
+    setReviews((current) => current?.filter((item) => item._id !== review._id));
+    setConfirmingId("");
+    setEditing(false);
+    await refreshAfterSave();
   }
 
   return (
@@ -82,6 +99,8 @@ export function MovieReviews({ movieId }: { movieId: string }) {
           <p className={styles.average}>Average <strong>{average.toFixed(1)} / 10</strong></p>
         )}
       </div>
+
+      {refreshNotice && <p className={styles.notice} role="status">{refreshNotice}</p>}
 
       {!userLoading && !user && (
         <Link className={`primary ${styles.signin}`} href={signInHref}>Sign in to write a review</Link>
