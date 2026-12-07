@@ -22,14 +22,22 @@ export function Nav() {
     }
   }
 
+  const isMemberOrCurator = user && (user.role === "MEMBER" || user.role === "CURATOR");
+  const isCurator = user && user.role === "CURATOR";
+  const isAdmin = user && user.role === "ADMIN";
+
   return (
     <header>
       <nav aria-label="Main navigation">
         <Link className="brand" href="/">CineCircle</Link>
+        <Link href="/search">Search</Link>
         {!loading && (user ? (
           <>
+            {isMemberOrCurator && <Link href="/watchlist">My Watchlist</Link>}
+            {isMemberOrCurator && <Link href="/reviews/me">My Reviews</Link>}
+            {isCurator && <Link href="/lists/manage">Manage Lists</Link>}
+            {isAdmin && <Link href="/admin">Moderation</Link>}
             <Link className="account" href="/profile">Profile ({user.username})</Link>
-            {user.role === "ADMIN" && <Link href="/admin">Moderation</Link>}
             <button className="text-button" type="button" onClick={handleSignout}>Sign out</button>
           </>
         ) : (
