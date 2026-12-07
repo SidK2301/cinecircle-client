@@ -1,0 +1,55 @@
+.searchForm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem;
+  margin-bottom: 1.5rem;
+}
+.searchField { display: grid; gap: .4rem; flex: 1 1 16rem; min-width: 0; }
+.searchForm button { padding-inline: 1.25rem; }
+
+.page { max-width: 72rem; margin: auto; }
+.summary { color: #c9c2cb; margin: 0 0 1rem; }
+
+.grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+}
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  border: 1px solid #39343c;
+  border-radius: .75rem;
+  background: #1d1c23;
+  overflow: hidden;
+}
+.card:hover { border-color: var(--accent); }
+.poster, .noPoster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  object-fit: cover;
+  background: #26242c;
+}
+.noPoster { display: grid; place-items: center; color: #c9c2cb; font-size: .85rem; }
+.cardBody { padding: .6rem .7rem .75rem; min-width: 0; }
+.cardTitle { display: block; margin: 0; font-size: .95rem; font-weight: 650; overflow-wrap: anywhere; }
+.cardMeta { display: block; margin: .25rem 0 0; color: #c9c2cb; font-size: .85rem; }
+
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+.pager a { padding: .6rem .2rem; }
+.notice {
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid #39343c;
+  border-radius: 1rem;
+  background: #1d1c23;
+}
+.notice h2 { margin-top: 0; font-size: 1.15rem; }

@@ -1,0 +1,69 @@
+.page { max-width: 72rem; margin: auto; display: grid; gap: 1.5rem; }
+.back { justify-self: start; padding-block: .35rem; }
+
+.hero {
+  display: grid;
+  gap: clamp(1rem, 4vw, 2rem);
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid #39343c;
+  border-radius: 1rem;
+  background: #1d1c23;
+}
+@media (min-width: 40rem) {
+  .hero { grid-template-columns: minmax(10rem, 16rem) minmax(0, 1fr); }
+}
+.poster, .noPoster {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  object-fit: cover;
+  border-radius: .75rem;
+  background: #26242c;
+}
+.noPoster { display: grid; place-items: center; color: #c9c2cb; }
+.info { min-width: 0; }
+.title { margin: 0; font-size: clamp(1.75rem, 5vw, 2.75rem); overflow-wrap: anywhere; }
+.year { color: #c9c2cb; font-weight: 400; }
+.tagline { margin: .4rem 0 0; color: #c9c2cb; font-style: italic; }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1rem 0; padding: 0; }
+.facts div { min-width: 0; }
+.facts dt { color: #c9c2cb; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+.facts dd { margin: .15rem 0 0; }
+.genres { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: 0 0 1rem; }
+.genres li { padding: .2rem .65rem; border: 1px solid #716773; border-radius: 999px; font-size: .85rem; }
+.overview { margin: 0; line-height: 1.6; max-width: 65ch; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+
+.panel {
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid #39343c;
+  border-radius: 1rem;
+  background: #1d1c23;
+  min-width: 0;
+}
+.panel h2 { margin-top: 0; font-size: 1.15rem; }
+.muted { color: #c9c2cb; }
+
+.cast {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
+}
+.castPhoto, .castNoPhoto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  object-fit: cover;
+  border-radius: .5rem;
+  background: #26242c;
+}
+.castNoPhoto { display: grid; place-items: center; color: #c9c2cb; font-size: .8rem; }
+.castName { display: block; margin-top: .4rem; font-weight: 650; font-size: .9rem; overflow-wrap: anywhere; }
+.castRole { display: block; color: #c9c2cb; font-size: .85rem; overflow-wrap: anywhere; }
