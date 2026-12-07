@@ -1,4 +1,5 @@
 import Form from "next/form";
+import { SearchButton } from "./SearchButton";
 import styles from "./movies.module.css";
 
 export function SearchForm({ criteria = "" }: { criteria?: string }) {
@@ -10,7 +11,7 @@ export function SearchForm({ criteria = "" }: { criteria?: string }) {
         <input key={criteria} id="criteria" name="criteria" type="search" defaultValue={criteria}
           placeholder="Search for a movie, e.g. The Matrix" maxLength={100} required />
       </div>
-      <button className="primary" type="submit">Search</button>
+      <SearchButton />
     </Form>
   );
 }
