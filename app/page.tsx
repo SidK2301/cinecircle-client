@@ -11,6 +11,7 @@ export default async function Home() {
       <section className="landing">
         <h1>CineCircle</h1>
         <p>Discover movies, share reviews, and build a watchlist.</p>
+        <p><a className="team-link" href="/team">Meet the team and view project repositories</a></p>
       </section>
 
       <div className="home-content">
