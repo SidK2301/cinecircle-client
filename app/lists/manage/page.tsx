@@ -8,10 +8,13 @@ import {
   createList,
   deleteList,
   getListsByCurator,
+  searchMoviesForList,
   updateList,
   type ListItem,
+  type MovieSearchResult,
   type RecommendationList
 } from "../../../services/lists";
+import { tmdbImage } from "../../../services/tmdbImages";
 
 const emptyForm = { title: "", description: "", items: [] as ListItem[] };
 
@@ -22,6 +25,10 @@ export default function ManageListsPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState("");
+
+  const [query, setQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<MovieSearchResult[]>([]);
+  const [searching, setSearching] = useState(false);
 
   useEffect(() => {
     if (!userLoading && (!user || user.role !== "CURATOR")) {
@@ -35,6 +42,24 @@ export default function ManageListsPage() {
     }
   }, [user]);
 
+  useEffect(() => {
+    if (!query.trim()) {
+      setSearchResults([]);
+      return;
+    }
+    const controller = new AbortController();
+    setSearching(true);
+    const timeout = setTimeout(() => {
+      searchMoviesForList(query, controller.signal)
+        .then(setSearchResults)
+        .finally(() => setSearching(false));
+    }, 300);
+    return () => {
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [query]);
+
   function startEdit(list: RecommendationList) {
     setEditingId(list._id);
     setForm({ title: list.title, description: list.description, items: list.items });
@@ -43,19 +68,24 @@ export default function ManageListsPage() {
   function cancelEdit() {
     setEditingId(null);
     setForm(emptyForm);
+    setQuery("");
+    setSearchResults([]);
   }
 
-  function addItem() {
+  function addMovie(movie: MovieSearchResult) {
+    if (form.items.some((item) => item.movie === movie.id)) return;
     setForm((prev) => ({
       ...prev,
-      items: [...prev.items, { movie: "", note: "", order: prev.items.length }]
+      items: [...prev.items, { movie: movie.id, note: "", order: prev.items.length }]
     }));
+    setQuery("");
+    setSearchResults([]);
   }
 
-  function updateItem(index: number, field: "movie" | "note", value: string) {
+  function updateNote(index: number, note: string) {
     setForm((prev) => ({
       ...prev,
-      items: prev.items.map((item, i) => (i === index ? { ...item, [field]: value } : item))
+      items: prev.items.map((item, i) => (i === index ? { ...item, note } : item))
     }));
   }
 
@@ -107,23 +137,50 @@ export default function ManageListsPage() {
           value={form.description}
           onChange={(e) => setForm({ ...form, description: e.target.value })}
         />
+
         <h3>Movies</h3>
-        {form.items.map((item, index) => (
-          <div key={index}>
-            <input
-              placeholder="TMDB movie ID"
-              value={item.movie}
-              onChange={(e) => updateItem(index, "movie", e.target.value)}
-            />
-            <input
-              placeholder="Note"
-              value={item.note}
-              onChange={(e) => updateItem(index, "note", e.target.value)}
-            />
-            <button type="button" className="danger" onClick={() => removeItem(index)}>Remove</button>
-          </div>
-        ))}
-        <button type="button" className="text-button" onClick={addItem}>Add movie</button>
+        <ul>
+          {form.items.map((item, index) => (
+            <li key={item.movie}>
+              {item.movie}
+              <input
+                placeholder="Note"
+                value={item.note}
+                onChange={(e) => updateNote(index, e.target.value)}
+              />
+              <button type="button" className="danger" onClick={() => removeItem(index)}>Remove</button>
+            </li>
+          ))}
+        </ul>
+
+        <label>
+          Search for a movie to add
+          <input
+            placeholder="Search by title"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </label>
+        {searching && <p>Searching…</p>}
+        {searchResults.length > 0 && (
+          <ul>
+            {searchResults.slice(0, 5).map((movie) => {
+              const poster = tmdbImage(movie.posterPath, "w92");
+              return (
+                <li key={movie.id}>
+                  <button type="button" className="text-button" onClick={() => addMovie(movie)}>
+                    {poster && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={poster} alt="" width={30} height={45} />
+                    )}
+                    {movie.title} {movie.releaseDate ? `(${movie.releaseDate.slice(0, 4)})` : ""}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
         <div>
           <button type="button" className="primary" onClick={handleSubmit}>
             {editingId ? "Save changes" : "Create list"}

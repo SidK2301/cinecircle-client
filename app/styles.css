@@ -119,3 +119,14 @@ textarea {
 .feed-list li:last-child { border-bottom: 0; padding-bottom: 0; }
 
 .admin-users-wrap { overflow-x: auto; }
+
+footer {
+  max-width: 72rem;
+  margin: auto;
+  padding: 1.5rem clamp(1rem, 4vw, 3rem) 2rem;
+  border-top: 1px solid #39343c;
+}
+
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; }
+main { flex: 1; }
