@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { MovieLists } from "../../../components/MovieLists";
 import styles from "../../../components/movies/details.module.css";
@@ -62,6 +62,8 @@ export default async function DetailsPage({ params, searchParams }: { params: Pa
     );
   }
   if (!movie) notFound();
+  // TMDB accepts IDs like "0603"; send visitors to the one address each movie has.
+  if (movie.id !== tmdbId) redirect(`/details/${movie.id}${criteria ? `?${new URLSearchParams({ criteria })}` : ""}`);
 
   const poster = tmdbImage(movie.posterPath, "w500");
   const year = releaseYear(movie.releaseDate);

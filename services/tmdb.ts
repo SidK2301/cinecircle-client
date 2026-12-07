@@ -61,10 +61,26 @@ type RawDetails = RawMovie & {
 };
 
 const CAST_LIMIT = 12;
+const TIMEOUT_MS = 8000;
+const UNAVAILABLE = "Movie information isn’t available right now. Try again later.";
+
+function errorFor(status: number) {
+  if (status === 404) return new TmdbError(404, "Movie not found.");
+  if (status === 429) return new TmdbError(429, "The movie database is busy right now. Wait a moment and try again.");
+  if (status === 401) {
+    // A rejected key is a setup problem: log it for the team, show visitors a plain message.
+    console.error("TMDB rejected TMDB_API_KEY (401). Check the key in the environment.");
+    return new TmdbError(503, UNAVAILABLE);
+  }
+  return new TmdbError(502, "The movie database returned an error. Try again.");
+}
 
 async function tmdbFetch<T>(path: string, params: Record<string, string> = {}, revalidate = 3600): Promise<T> {
   const key = process.env.TMDB_API_KEY;
-  if (!key) throw new TmdbError(500, "TMDB_API_KEY is not set.");
+  if (!key) {
+    console.error("TMDB_API_KEY is not set.");
+    throw new TmdbError(503, UNAVAILABLE);
+  }
 
   const url = new URL(`${TMDB_BASE}${path}`);
   for (const [name, value] of Object.entries(params)) url.searchParams.set(name, value);
@@ -76,14 +92,21 @@ async function tmdbFetch<T>(path: string, params: Record<string, string> = {}, r
 
   let response: Response;
   try {
-    response = await fetch(url, { headers, next: { revalidate } });
-  } catch {
+    // The timeout keeps a slow TMDB from holding the page open. A signal turns off per-render
+    // memoization but not the revalidate cache; getMovieDetails callers dedupe with React cache.
+    response = await fetch(url, { headers, next: { revalidate }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  } catch (error) {
+    if (error instanceof Error && error.name === "TimeoutError") {
+      throw new TmdbError(504, "The movie database took too long to respond. Try again.");
+    }
     throw new TmdbError(502, "Could not reach the movie database. Try again.");
   }
-  if (!response.ok) {
-    throw new TmdbError(response.status, response.status === 404 ? "Movie not found." : "The movie database returned an error. Try again.");
+  if (!response.ok) throw errorFor(response.status);
+  try {
+    return (await response.json()) as T;
+  } catch {
+    throw new TmdbError(502, "The movie database returned an error. Try again.");
   }
-  return response.json() as Promise<T>;
 }
 
 function toSummary(movie: RawMovie): MovieSummary {

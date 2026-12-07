@@ -55,3 +55,4 @@
   background: #1d1c23;
 }
 .notice h2 { margin-top: 0; font-size: 1.15rem; }
+.errorActions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
