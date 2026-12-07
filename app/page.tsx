@@ -1,83 +1,41 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useCurrentUser } from "../components/CurrentUser";
-import { getRecentFeed, type RecentFeed } from "../services/feed";
-import { formatDate, formatRating } from "../utils/format";
+import { getTrending } from "../services/tmdb";
+import { tmdbImage } from "../services/tmdbImages";
+import { HomeFeed } from "../components/HomeFeed";
 
-export default function Home() {
-  const { user, loading: userLoading } = useCurrentUser();
-  const [feed, setFeed] = useState<RecentFeed | null>(null);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    const controller = new AbortController();
-    getRecentFeed(controller.signal)
-      .then(setFeed)
-      .catch((err) => {
-        if (err.name !== "AbortError") {
-          setError(err instanceof Error ? err.message : "Could not load the feed.");
-        }
-      });
-    return () => controller.abort();
-  }, []);
+export default async function Home() {
+  const trending = await getTrending().catch(() => []);
 
   return (
     <section className="landing">
       <h1>CineCircle</h1>
       <p>Discover movies, share reviews, and build a watchlist.</p>
 
-      {!userLoading && user && (
-        <p>
-          Welcome back, {user.firstName || user.username}.{" "}
-          <Link href="/reviews/me">View your reviews</Link>
-        </p>
-      )}
-
-      {error && <p role="alert">{error}</p>}
-
-      {feed && (
-        <>
-          <section>
-            <h2>Recent Reviews</h2>
-            {feed.reviews.length === 0 ? (
-              <p>No reviews yet. Be the first to write one.</p>
-            ) : (
-              <ul>
-                {feed.reviews.map((review) => (
-                  <li key={review._id}>
-                    {review.movie && (
-                      <Link href={`/details/${review.movieId}`}>{review.movie.title}</Link>
+      <section>
+        <h2>Trending This Week</h2>
+        {trending.length === 0 ? (
+          <p>Trending movies are unavailable right now.</p>
+        ) : (
+          <ul>
+            {trending.slice(0, 10).map((movie) => {
+              const poster = tmdbImage(movie.posterPath, "w185");
+              return (
+                <li key={movie.id}>
+                  <Link href={`/details/${movie.id}`}>
+                    {poster && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={poster} alt={movie.title} width={92} height={138} />
                     )}
-                    {" — "}
-                    {formatRating(review.rating)}
-                    {review.author && (
-                      <>
-                        {" by "}
-                        <Link href={`/profile/${review.author._id}`}>{review.author.username}</Link>
-                      </>
-                    )}
-                    <p>{review.text}</p>
-                    <small>{formatDate(review.createdAt)}</small>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-
-          <section>
-            <h2>Newest Members</h2>
-            <ul>
-              {feed.newestMembers.map((member) => (
-                <li key={member._id}>
-                  <Link href={`/profile/${member._id}`}>{member.username}</Link> ({member.role})
+                    {movie.title}
+                  </Link>
                 </li>
-              ))}
-            </ul>
-          </section>
-        </>
-      )}
+              );
+            })}
+          </ul>
+        )}
+      </section>
+
+      <HomeFeed />
     </section>
   );
 }
