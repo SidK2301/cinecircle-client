@@ -53,4 +53,8 @@
 .inlineForm { margin-top: .75rem; }
 .inlineForm form { margin: 0; }
 .block { display: block; margin-top: .25rem; }
+.filter { display: grid; gap: .35rem; margin: .9rem 0 1rem; }
+.filter input { padding: .6rem .7rem; border: 1px solid #716773; border-radius: .5rem; background: #141419; color: inherit; font: inherit; }
+.spaced { margin-top: .75rem; }
+.badge { font-size: .75rem; padding: .1rem .45rem; border-radius: 999px; background: #39343c; color: #f5f2ee; font-weight: 500; }
 .notice { margin: 0 0 1rem; padding: .65rem .8rem; border-left: 3px solid var(--accent); background: #26242c; border-radius: .35rem; }
