@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MovieGrid } from "../../components/movies/MovieGrid";
 import { SearchForm } from "../../components/movies/SearchForm";
 import styles from "../../components/movies/movies.module.css";
+import { getRatingStats, type RatingStats } from "../../services/ratings";
 import { searchMovies, TmdbError, type SearchResults } from "../../services/tmdb";
 
 type SearchParams = Promise<{ criteria?: string | string[]; page?: string | string[] }>;
@@ -29,10 +30,12 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   const { criteria, page } = readParams(await searchParams);
 
   let data: SearchResults | null = null;
+  let ratings: RatingStats | null = null;
   let error = "";
   if (criteria) {
     try {
       data = await searchMovies(criteria, page);
+      ratings = await getRatingStats(data.results.map((movie) => movie.id));
     } catch (caught) {
       error = caught instanceof TmdbError ? caught.message : "Search failed. Try again.";
     }
@@ -75,7 +78,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
             {data.totalResults.toLocaleString("en-US")} {data.totalResults === 1 ? "result" : "results"} for “{criteria}”
             {totalPages > 1 && ` · page ${page} of ${totalPages}`}
           </p>
-          <MovieGrid movies={data.results} label={`Search results for ${criteria}`} criteria={criteria} />
+          <MovieGrid movies={data.results} label={`Search results for ${criteria}`} criteria={criteria} ratings={ratings ?? undefined} />
           {totalPages > 1 && (
             <nav className={styles.pager} aria-label="Search result pages">
               {page > 1 ? <Link href={searchHref(criteria, page - 1)}>← Previous page</Link> : <span />}

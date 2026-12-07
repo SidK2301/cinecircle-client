@@ -49,4 +49,8 @@
 .noThumb { display: grid; place-items: center; color: #c9c2cb; font-size: .7rem; text-align: center; }
 .movieLink { font-weight: 650; overflow-wrap: anywhere; }
 .movieYear { color: #c9c2cb; font-weight: 400; }
+
+.inlineForm { margin-top: .75rem; }
+.inlineForm form { margin: 0; }
+.block { display: block; margin-top: .25rem; }
 .notice { margin: 0 0 1rem; padding: .65rem .8rem; border-left: 3px solid var(--accent); background: #26242c; border-radius: .35rem; }

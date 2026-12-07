@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import styles from "../../../components/movies/details.module.css";
 import { MovieReviews } from "../../../components/reviews/MovieReviews";
+import { WatchlistButton } from "../../../components/watchlist/WatchlistButton";
 import { getMovieDetails, TmdbError } from "../../../services/tmdb";
 import { releaseYear, tmdbImage } from "../../../services/tmdbImages";
 import { formatDate } from "../../../utils/format";
@@ -92,7 +93,7 @@ export default async function DetailsPage({ params, searchParams }: { params: Pa
 
           <p className={styles.overview}>{movie.overview || "No overview is available for this movie."}</p>
 
-          {/* Step 12: watchlist button. */}
+          <div className={styles.actions}><WatchlistButton movieId={movie.id} /></div>
         </div>
       </section>
 

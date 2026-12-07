@@ -1,0 +1,12 @@
+.button { padding-inline: 1.1rem; }
+.saved { padding-inline: 1.1rem; border: 1px solid var(--accent); border-radius: .5rem; background: transparent; color: var(--accent); font-weight: 700; }
+.signin { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; text-decoration: none; }
+.wrap { display: grid; gap: .4rem; justify-items: start; }
+
+.page { max-width: 72rem; margin: auto; }
+.intro { color: #c9c2cb; margin: 0 0 1.25rem; }
+.item { display: grid; gap: .5rem; align-content: start; }
+.itemFooter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem .75rem; }
+.added { color: #c9c2cb; font-size: .8rem; }
+.remove { min-height: 2.25rem; padding-inline: 0; }
+.notice { max-width: 40rem; }
